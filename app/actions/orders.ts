@@ -6,7 +6,6 @@ import { prisma } from '@/lib/db/prisma';
 import { assertUser } from '@/lib/auth/guards';
 import {
   checkRateLimit,
-  clientKey,
   rateLimitMessage,
   RATE_LIMITS,
 } from '@/lib/auth/rate-limit';
