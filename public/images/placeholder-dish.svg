@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Photo coming soon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="100%" stop-color="#ffedd5"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <g fill="none" stroke="#fdba74" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="200" cy="168" rx="86" ry="30"/>
+    <path d="M114 168c0-34 38-58 86-58s86 24 86 58"/>
+    <path d="M96 198h208"/>
+    <path d="M132 112c0-14 12-22 12-34s-8-16-8-16"/>
+    <path d="M200 104c0-16 12-24 12-36s-8-18-8-18"/>
+    <path d="M268 112c0-14 12-22 12-34s-8-16-8-16"/>
+  </g>
+  <text x="200" y="248" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#c2410c" opacity="0.75">Photo coming soon</text>
+</svg>

@@ -1,0 +1,265 @@
+[Page 1]
+Tab Heading: Snacks
+1. Chicken Burger - 12
+2. Beef Burger - 18
+3. Zinger Chicken Burger - 12
+4. Chicken Paratha Roll - 6
+5. Chicken Kabab Paratha Roll - 12
+6. Egg Paratha Roll - 5
+7. Chicken Shawarma Regula/Spice - 6
+8. Chicken Shawarma Big - 10
+9. Plate Shawarma - 15
+10. Chicken Sandwich with Fries - 10
+11. Chicken Club Sandwich with Fries - 15
+12. Zinger Chicken Club Sandwich - 14
+13. Chicken Toast - 6
+14. Egg Toast - 4
+15. Smash Burger - 23
+16. French Fry – 9
+17. Chicken Broast 2pcs – 13
+18. Chicken Fry Half/Full 19
+19. Chicken Lolipops 8pcs – 16
+20. Peri Peri Chicken Wings BBQ 8pcs – 16
+
+[Page 2]
+Tab Heading: Biryani
+21. Hyderabadi Chicken Biriyani – 17
+22. Chicken Tikka Biriyani – 18
+23. Chicken Kebab Biriyani – 18
+
+24. Beef Biriyani - 18
+25. Hyderabadi Mutton Biriyani – 23
+26. Fish Biriyani - 20
+27. Prawn Biriyani - 19
+28. Vegetable Biriyani – 15
+
+PULAO
+29. Chicken Pulao – 18
+30. Mutton Pulao - 22
+31. Beef Pulao – 19
+32. Beef Tehari - 18
+
+KHICHURI
+33. Chicken Bhuna Khichuri - 17
+34. Beef Bhuna Khichuri - 19
+35. Mutton Bhuna Khichuri - 23
+
+[Page 3]
+Tab Heading: Bengali
+BANGLA COMBO
+36. Chicken Masala, Dal, Plain Rice - 15
+37. Beef Masala, Dal, Plain Rice – 17
+38. Beef Kala Bhuna, Dal, Plain Rice - 19
+39. Mutton Masala, Dal, Plain Rice - 19
+40. Pomfret Fry, Dal, Plain Rice - 28
+41. Plain Rice, Vegetable, Dal - 12
+42. Rohu Fish, Dal, Plain Rice - 15
+43. Lau Chingri, Dal, Plain Rice – 14
+
+BANGLA SPECIAL
+45. Beef Mejbani Regular (Rice, Mejbani Beef, Dal Kadu, 2 type Vorta) - 21
+46. Beef Mejbani Special (Rice, Mejbani Beef, Dal Kadu, 2 type Vorta, Nola) - 29
+
+CHICKEN CURRY
+47. Deshi Chicken Vuna — দেশি মুরগির ভুনা — AED 18
+48. Duck Bhuna — হাঁসের ভুনা — AED 21
+49. Golda Chingri — গলদা চিংড়ি — AED 27
+50. Rue Fish — রুই মাছ — AED 13
+51. Koral Fish — কোরাল মাছ — AED 16
+52. Small Fish — ছোট মাছের তরকারি — AED 13
+53. Palok With Prawn — পালং শাক চিংড়ি — AED 10
+54. Lau Chingri — লাউ চিংড়ি — AED 12
+55. Kola Chingri — কলা চিংড়ি — AED 13
+56. Loitta Fish Fry — লইট্টা মাছ ভাজা — AED 13
+57. Loitta Shutki Bhuna — লইট্টা শুঁটকি ভুনা — AED 15
+58. Hilsha Fish Fry — ইলিশ মাছ ভাজা — AED 24
+59. Sorisha Hilsha — সরিষা ইলিশ — AED 27
+60. Hilsha Egg — ইলিশ মাছের ডিম — AED 25
+61. Prawn Masala 6 Pcs — চিংড়ি ভুনা (৬ পিস) — AED 19
+62. Pomfret Fry — রূপচাঁদা ভাজা — AED 23
+63. Pomfret Masala — রূপচাঁদা ভুনা — AED 26
+
+
+BHORTA
+64. Alu Bhorta — আলু ভর্তা — AED 3
+65. Tomato Bhorta — টমেটো ভর্তা — AED 3
+66. Begun Bhorta — বেগুন ভর্তা — AED 4
+67. Sim Bhorta — শিম ভর্তা — AED 4
+68. Egg Bhorta — ডিম ভর্তা — AED 4
+69. Shutki Bhorta — শুঁটকি ভর্তা — AED 5
+70. Crab Masala — কাঁকড়া মাসালা — AED 20
+71. Mix Bhorta — মিক্স ভর্তা — AED 15
+72. Hilsha Bhorta — ইলিশ মাছ ভর্তা — AED 15
+73. Fish Bhorta — মাছের ভর্তা — AED 8
+
+[Page 4]
+Tab Heading: Asian
+74. Chicken Masala - 15
+75. Chicken Keema   -       15
+76. Chicken Achari    -      18
+77. Butter Chicken     -     20
+78. Chicken Karai    -     14
+79. Chicken Kabab Masala   - 18
+80. Egg Curry    -          7
+81. Chicken Roast    -     12
+
+BEEF CURRY
+82. Beef Masala/Bhuna -     17
+83. Beef Kala Bhuna       -   20
+84. Beef Achari       -      19
+85. Beef Potato Masala  -     19
+86. Beef Nali            -     15
+
+MUTTON CURRY
+87. Mutton Masala    -     18
+88. Mutton Keema        -      20
+89. Mutton Karai    -       21
+90. Mutton Achari     -      20
+
+VEGETABLE
+92. Mixed Vegetable    -   10
+93. Bhindi Masala   -     10
+94. Bhindi Fry    -    13
+95. Chinese Vegetable   -   19
+96. Begun Vaji 2Pcs  -     5
+97. Tit Korola           -      8
+98. Alu Dum          -       10
+99. Alu Palok          -       13
+100. Alo, Matar Gobhi  -      13
+
+DAL
+101. Plain Dal         -     4
+102. Chana Dal Masala    -    12
+103. Special Dal Tadka -    12
+104. Dal Makhni         -       17
+105. Chana Butter Fry   -    13
+
+
+[Page 4]
+Tab Heading: African
+106.	Fufu With Egussi Soup—17
+107.	Fufu with Okro Soup..17
+108.	Fufu With Stew--17
+109.	Rice With Chicken & Plantain—21
+110.	Rice With Stew—17
+111.	Rice with Egussi Soup—20
+112.	Matooke with Beef Soup--25
+113.	Plantain, Chips & 2pcs Chicken--21
+114.	Telapia Fish Fry With Chips—31
+115.	Samolina with Egussi --22
+116.	Samolina with Okro Soup –22
+117.	Beans with Rice –20
+118.	Half Chicken with Plantain--25
+119.	Posho with Chicken Soup..25
+120.	Posho with Beef --25
+121.	Beans with Plantain --25
+122.	Jollof Rice with Chicken— 22
+123.	Indomiw With Tomato Sauce  Chicken , Bread –20
+124.	Indomiw With Tomato Sauce  Beef , Bread—25
+125.	Indomiw With Tomato Sauce  15
+126.	Fufu –7
+127.	Plantain –8
+128.	Egussi Soup --13
+129.	Okro Soup --13
+130.	African Vegetable Soup 17
+
+
+
+[Page 5]
+Tab Heading: Thai & Chinese
+SOUP
+150.	Creamy Base Soup with Mushroom - 26 AED 
+151.	Creamy Base Soup with Chicken- 29 AED 
+152.	Vegetable Clear Soup 26 AED 
+153.	Chicken Corn Soup 27 AED 
+154.	Thai Soup Thick 33 AED 
+155.	Thai Soup Clear 31 AED 
+156.	Tom Yum Chicken Soup 28 AED 
+157.	Tom Yum Seafood Soup 38 AED 
+CONTINENTAL PLATTER
+158.	Chicken Peri Peri with Fried Rice and Sauteed Vegetables - 23 AED 
+159.	Chicken Steak with Fried Rice and Sauteed Vegetables - 22 AED 
+160.	Chicken Garlic Mushroom with Fried Rice and Sauteed Vegetables - 23 AED 
+161.	Chicken Grilled Salad - 18 AED 
+PASTA
+162.	Chicken Pasta with White Sauce - 23 AED 
+163.	Chicken Pasta with Red Sauce - 22 AED 
+CHOW MEIN
+164.	Chicken Chow Mein - 20 AED 
+165.	Beef Chow Mein - 23 AED 
+166.	Vegetable Chow Mein - 16 AED
+
+
+[Page 7]
+Tab Heading: THAI/CHINESE2
+FRIED RICE
+167.	Vegetable Fried Rice 27 AED 
+168.	Chicken Fried Rice 29 AED 
+169.	Beef Fried Rice - 33 AED 
+170.	Mix Fried Rice - 35 AED 
+171.	Prawn Fried Rice - 36 AED 
+172.	Schezwan Fried Rice - 36 AED 
+CHICKEN
+173.	Chilli Chicken - 22 AED 
+174.	Chicken Manchurian - 23 AED 
+175.	Chicken Sizzling - 25 AED 
+176.	Sweet & Sour Chicken - 22 AED 
+BEEF
+177.	Beef Chilli Onion - 25 AED 
+178.	Beef Sizzling - 30 AED 
+179.	Beef Chilli Dry - 27 AED 
+PRAWN
+180.	Prawn Manchurian - 26 AED 
+181.	Prawn Chilli - 25 AED 
+182.	Prawn Sizzling - 28 AED 
+OTHERS
+183.	Chinese Vegetable - 19 AED 
+184.	Cashew Nut Salad - 23 AED
+
+[Page 8]
+Tab Heading: NAAN,PARATA, RICE
+185.	Biriyani,Pulao,Khichuri Rice - 8 AED 
+186.	Plain Rice - 5 AED 
+187.	Plain Parata - 1.5 AED 
+188.	Laccha Parata - 2 AED 
+189.	Alu Parata - 5 AED 
+190.	Chicken Keema Parata - 7 AED 
+191.	Plain Naan - 1.5 AED 
+192.	Garlic Naan - 3.5 AED 
+193.	Butter Naan - 3 AED 
+SWEETS
+194.	Payesh - 3 AED 
+195.	Sweet Yogurt - 3 AED 
+LASSI
+196.	Sweet Lassi -10 AED 
+197.	Salt Lassi - 10 AED 
+198.	Mint Lassi -  10 AED 
+
+[Page 9]
+Tab Heading: Juice and Drinks
+MILK SHAKES
+211.	Mango Milk Shake - 15 AED 
+212.	Avocado Milk Shake - 15 AED 
+213.	Banana Milk Shake - 15 AED 
+214.	Strawberry Milk Shake - 15 AED 
+215.	Chocolate Milk Shake - 15 AED 
+216.	Oreo Milk Shake - 15 AED
+
+FRESH JUICES
+217.	Avocado Juice - 14 AED 
+218.	Mango Juice - 14 AED 
+219.	Orange Juice - 12 AED 
+220.	Banana Juice - 10 AED 
+221.	Pineapple Juice - 14 AED 
+222.	Cocktail Mix Juice - 14 AED 
+223.	Avocado Mango Mix Juice - 14 AED 
+224.	Pineapple Orange Mix Juice - 12 AED 
+225.	Watermelon Juice - 12 AED 
+226.	Lemon Juice - 10 AED 
+227.	Lemon Mint Juice - 10 AED 
+228.	Green Mango Juice - 12 AED 
+MOJITO
+235.	Lemon Mojito - 12 AED 
+236.	Strawberry Mojito - 12 AED 
+237.	Blue Lagoon Mojito - 12 AED 
+238.	Watermelon Mojito - 12 AED

@@ -1,0 +1,391 @@
+// ---------------------------------------------------------------------------
+// Bonanza Restaurant — Prisma schema
+// PostgreSQL. All money is stored as Decimal(10,2) in AED.
+// ---------------------------------------------------------------------------
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================ AUTH / USERS =================================
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+model User {
+  id           String   @id @default(cuid())
+  fullName     String
+  email        String   @unique
+  phone        String
+  passwordHash String
+  role         Role     @default(CUSTOMER)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  addresses     Address[]
+  sessions      Session[]
+  orders        Order[]
+  passwordReset PasswordResetToken[]
+  statusChanges OrderStatusEvent[]   @relation("StatusChangedBy")
+
+  @@index([role])
+  @@map("users")
+}
+
+/// Server-side session store. The cookie only carries an opaque random id +
+/// HMAC signature; the authoritative record lives here so sessions are revocable.
+model Session {
+  id         String   @id
+  userId     String
+  tokenHash  String   @unique
+  userAgent  String?
+  ipAddress  String?
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+/// Generic fixed-window rate limiter bucket (login attempts, registration,
+/// password reset, order placement). Keyed by "action:identifier".
+model RateLimit {
+  key         String   @id
+  count       Int      @default(0)
+  windowStart DateTime @default(now())
+  blockedTill DateTime?
+
+  @@index([windowStart])
+  @@map("rate_limits")
+}
+
+// ============================ ADDRESSES ====================================
+
+model Address {
+  id         String   @id @default(cuid())
+  userId     String
+  label      String
+  building   String
+  apartment  String?
+  street     String
+  area       String
+  city       String
+  directions String?
+  latitude   Float
+  longitude  Float
+  placeId    String?
+  formatted  String?
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orders Order[]
+
+  @@index([userId])
+  @@map("addresses")
+}
+
+// ============================== MENU =======================================
+
+model MenuCategory {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  nameBn       String?
+  description  String?
+  displayOrder Int      @default(0)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sections MenuSection[]
+  items    MenuItem[]
+
+  @@index([displayOrder])
+  @@map("menu_categories")
+}
+
+model MenuSection {
+  id            String   @id @default(cuid())
+  categoryId    String
+  slug          String
+  name          String
+  nameBn        String?
+  /// Verbatim heading as it appeared in the source menu file, when it differs
+  /// from the display name. Kept so the import stays auditable.
+  sourceHeading String?
+  displayOrder  Int      @default(0)
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  category MenuCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  items    MenuItem[]
+
+  @@unique([categoryId, slug])
+  @@index([categoryId, displayOrder])
+  @@map("menu_sections")
+}
+
+model MenuItem {
+  id           String   @id @default(cuid())
+  /// Item number exactly as printed on the paper menu. Never renumbered.
+  itemNumber   Int      @unique
+  name         String
+  nameBn       String?
+  description  String?
+  categoryId   String
+  sectionId    String?
+  /// Base selling price. Used when the item has no active variants.
+  price        Decimal  @db.Decimal(10, 2)
+  currency     String   @default("AED")
+  available    Boolean  @default(true)
+  featured     Boolean  @default(false)
+  imageUrl     String?
+  displayOrder Int      @default(0)
+  /// Raw line from the source file, for audit / manual review.
+  sourceLine   String?
+  /// Set by the importer when the line needed a human to look at it.
+  needsReview  Boolean  @default(false)
+  reviewNote   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  category   MenuCategory      @relation(fields: [categoryId], references: [id])
+  section    MenuSection?      @relation(fields: [sectionId], references: [id])
+  images     MenuImage[]
+  variants   MenuItemVariant[]
+  orderItems OrderItem[]
+
+  @@index([categoryId, displayOrder])
+  @@index([sectionId, displayOrder])
+  @@index([available])
+  @@index([featured])
+  @@map("menu_items")
+}
+
+model MenuImage {
+  id           String   @id @default(cuid())
+  menuItemId   String
+  url          String
+  alt          String?
+  isPrimary    Boolean  @default(false)
+  storageKey   String?
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+
+  @@index([menuItemId])
+  @@map("menu_images")
+}
+
+/// Size / portion variants. Intentionally EMPTY after import: the source menu
+/// carries one selling price per item, so no Medium/Large options are created.
+/// The customer UI only shows a variant picker when a category has >= 1 active
+/// variant, which an admin must add deliberately.
+model MenuItemVariant {
+  id           String   @id @default(cuid())
+  menuItemId   String
+  name         String
+  nameBn       String?
+  price        Decimal  @db.Decimal(10, 2)
+  active       Boolean  @default(true)
+  isDefault    Boolean  @default(false)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  menuItem   MenuItem    @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
+
+  @@index([menuItemId])
+  @@map("menu_item_variants")
+}
+
+// ============================== ORDERS =====================================
+
+enum OrderStatus {
+  NEW
+  CONFIRMED
+  PREPARING
+  READY
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CASH_ON_DELIVERY
+  CARD
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model Order {
+  id          String @id @default(cuid())
+  orderNumber String @unique
+
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  // -- Immutable customer snapshot ------------------------------------------
+  customerName  String
+  customerPhone String
+  customerEmail String?
+
+  // -- Immutable delivery address snapshot ----------------------------------
+  addressId         String?
+  address           Address? @relation(fields: [addressId], references: [id], onDelete: SetNull)
+  addrLabel         String
+  addrBuilding      String
+  addrApartment     String?
+  addrStreet        String
+  addrArea          String
+  addrCity          String
+  addrDirections    String?
+  addrFormatted     String?
+  latitude          Float
+  longitude         Float
+
+  // -- Money (AED) -----------------------------------------------------------
+  subtotal    Decimal @db.Decimal(10, 2)
+  deliveryFee Decimal @db.Decimal(10, 2)
+  vatRate     Decimal @db.Decimal(5, 4) @default(0)
+  vatAmount   Decimal @db.Decimal(10, 2) @default(0)
+  discount    Decimal @db.Decimal(10, 2) @default(0)
+  grandTotal  Decimal @db.Decimal(10, 2)
+  currency    String  @default("AED")
+
+  paymentMethod PaymentMethod @default(CASH_ON_DELIVERY)
+  paymentStatus PaymentStatus @default(PENDING)
+  paymentRef    String?
+
+  status                OrderStatus @default(NEW)
+  customerNote          String?
+  estimatedDeliveryMins Int?
+  estimatedDeliveryAt   DateTime?
+  placedAt              DateTime    @default(now())
+  confirmedAt           DateTime?
+  deliveredAt           DateTime?
+  cancelledAt           DateTime?
+  cancelReason          String?
+  updatedAt             DateTime    @updatedAt
+
+  items        OrderItem[]
+  statusEvents OrderStatusEvent[]
+
+  @@index([status, placedAt])
+  @@index([userId, placedAt])
+  @@index([placedAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id      String @id @default(cuid())
+  orderId String
+
+  menuItemId String?
+  variantId  String?
+
+  // Immutable snapshot of what was ordered, so later menu edits never rewrite
+  // historical orders.
+  itemNumber Int
+  name       String
+  nameBn     String?
+  variantName String?
+  unitPrice  Decimal @db.Decimal(10, 2)
+  quantity   Int
+  lineTotal  Decimal @db.Decimal(10, 2)
+  note       String?
+
+  order    Order            @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItem MenuItem?        @relation(fields: [menuItemId], references: [id], onDelete: SetNull)
+  variant  MenuItemVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([menuItemId])
+  @@map("order_items")
+}
+
+model OrderStatusEvent {
+  id        String      @id @default(cuid())
+  orderId   String
+  from      OrderStatus?
+  to        OrderStatus
+  note      String?
+  changedById String?
+  createdAt DateTime    @default(now())
+
+  order     Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  changedBy User? @relation("StatusChangedBy", fields: [changedById], references: [id], onDelete: SetNull)
+
+  @@index([orderId, createdAt])
+  @@map("order_status_events")
+}
+
+// ========================== RESTAURANT SETTINGS ============================
+
+/// Single-row table. Always read/written with id = "singleton".
+model RestaurantSettings {
+  id String @id @default("singleton")
+
+  name    String @default("Bonanza Restaurant")
+  address String @default("")
+  phone   String @default("")
+  email   String @default("")
+
+  latitude  Float @default(25.2048)
+  longitude Float @default(55.2708)
+
+  /// "HH:mm" local (Asia/Dubai) opening / closing time.
+  openingTime String @default("11:00")
+  closingTime String @default("23:30")
+  timezone    String @default("Asia/Dubai")
+
+  minimumOrder Decimal @db.Decimal(10, 2) @default(0)
+  deliveryFee  Decimal @db.Decimal(10, 2) @default(0)
+  vatEnabled   Boolean @default(false)
+  vatRate      Decimal @db.Decimal(5, 4) @default(0.05)
+
+  estimatedDeliveryMins Int     @default(45)
+  onlineOrderingEnabled Boolean @default(true)
+  currency              String  @default("AED")
+
+  updatedAt DateTime @updatedAt
+
+  @@map("restaurant_settings")
+}
